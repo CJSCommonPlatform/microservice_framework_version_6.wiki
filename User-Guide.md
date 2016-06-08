@@ -1,6 +1,4 @@
-# User Guide
-
-## Logging
+# Logging
 
 Logging is implemented within the framework using the SLF4J API. The framework components provide a couple of types of logging that can be turned on for diagnostic purposes:
 
