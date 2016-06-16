@@ -4,18 +4,18 @@ This section of the wiki contains information relevant to developers wishing to 
 
 ## REST adapter generator
 
-The REST adapter generator is for use with the [RAML Maven Plugin](https://github.com/CJSCommonPlatform/raml-maven). It generates REST adapters for incoming REST requests, driven from RAML definitions of your service endpoints.
+The REST adapter generator is for use with the [RAML Maven plugin](https://github.com/CJSCommonPlatform/raml-maven). It generates REST adapters for incoming REST requests, driven from RAML definitions of your service endpoints.
 
 ### Action mapping
 
-The adapter generator needs a mechanism to map incoming requests to actions within the framework. A combination of the resource endpoint and a mediatype is used to determine the action. For POST requests, the mediatype of the request body can be used. For GET requests, the accepted mediatype of the response body can be used.
+The adapter generator has a mechanism to map incoming requests to actions within the framework. A combination of the resource endpoint and a content type is used to determine the action. For POST requests, the content type of the request body can be used. For GET requests, the accepted content type of the response body can be used.
 
-The RAML Maven Plugin currently only understands RAML 0.8 which does not support RAML annotations, etc. So to allow mappings to be defined within the RAML, the generator looks for custom blocks of YAML embedded within the `description` field of each resource.
+The RAML Maven plugin currently only understands RAML 0.8 which does not support RAML annotations, etc. So to allow mappings to be defined within the RAML, the generator looks for custom blocks of YAML embedded within the `description` field of each resource.
 
-The generator looks for a block within the description that is delimited with `...`. Each block can contain multiple `(mapping)` definitions, with the following fields:
+The generator looks for a block within the description that is delimited with `...` at the start and end. Each block can contain multiple `(mapping)` definitions, with the following fields:
 
-* `requestType` - the mediatype of a POST body
-* `responseType` - the mediatype of an accepted GET response body
+* `requestType` - the content type of a POST body
+* `responseType` - the content type of an accepted GET response body
 * `name` - the name of the action that will handle the request
 
 For example:
@@ -23,39 +23,37 @@ For example:
 ```
 /users/{userId}:
   description: |
-    Create user or Update user
+    Commands relating to updating a user
   post:
     description: |
         ...
         (mapping):
-            requestType: application/vnd.people.user+json
-            name: people.create-user
+            requestType: application/vnd.user+json
+            name: create-user
         (mapping):
-            requestType: application/vnd.people.modified-user+json
-            name: people.update-user
+            requestType: application/vnd.address+json
+            name: update-address
         ...
     body:
-        application/vnd.people.user+json:
-            schema: !include json/schema/people.user.json
-            example: !include json/create-user.json
-        application/vnd.people.modified-user+json:
-            schema: !include json/schema/people.modified-user.json
-            example: !include json/update-user.json
+        application/vnd.user+json:
+            schema: !include json/schema/user.json
+        application/vnd.people.address+json:
+            schema: !include json/schema/address.json
   get:
     description: |
         ...
         (mapping):
-            responseType: application/vnd.people.user+json
-            name: people.get-user
+            responseType: application/vnd.user+json
+            name: get-user
         (mapping):
-            responseType: application/vnd.people.user-summary+json
-            name: people.get-user-summary
+            responseType: application/vnd.user-summary+json
+            name: get-user-summary
         ...
     responses:
         200:
             body:
-                application/vnd.people.user+json:
-                application/vnd.people.user-summary+json:
+                application/vnd.user+json:
+                application/vnd.user-summary+json:
 ```
 
 This behaviour is currently switched off by default. It can be enabled by adding the following to the `raml-maven-plugin` configuration:
