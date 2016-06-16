@@ -11,6 +11,8 @@
 
     `git push --tags`
 
-5. Finally push all changes to the repository.
+5. Push all changes to the repository.
 
     `git push`
+
+6. Update the [Release Notes](https://github.com/CJSCommonPlatform/microservice_framework/releases) by copying the information from the [CHANGELOG.md](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/CHANGELOG.md).
