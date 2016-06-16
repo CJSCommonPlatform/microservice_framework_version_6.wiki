@@ -15,4 +15,4 @@
 
     `git push`
 
-6. Update the [Release Notes](https://github.com/CJSCommonPlatform/microservice_framework/releases) by copying the information from the [CHANGELOG.md](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/CHANGELOG.md).
+6. Update the [Release Notes](https://github.com/CJSCommonPlatform/microservice_framework/releases) by copying the information from the [CHANGELOG.md](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/CHANGELOG.md), see the previous release notes for desired format.
