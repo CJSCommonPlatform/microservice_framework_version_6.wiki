@@ -37,7 +37,7 @@ For example:
     body:
         application/vnd.user+json:
             schema: !include json/schema/user.json
-        application/vnd.people.address+json:
+        application/vnd.address+json:
             schema: !include json/schema/address.json
   get:
     description: |
