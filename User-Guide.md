@@ -56,13 +56,6 @@ For example:
                 application/vnd.user-summary+json:
 ```
 
-This behaviour is currently switched off by default. It can be enabled by adding the following to the `raml-maven-plugin` configuration:
-
-```
-<generatorProperties>
-    <actionMapping>true</actionMapping>
-</generatorProperties>
-```
 # Logging
 
 Logging is implemented within the framework using the SLF4J API. The framework components provide a couple of types of logging that can be turned on for diagnostic purposes:
