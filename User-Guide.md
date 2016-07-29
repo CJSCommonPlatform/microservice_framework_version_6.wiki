@@ -75,9 +75,9 @@ version: v1
             schema: !include json/schema/cakeshop.recipe-added.json
             example: !include json/add-recipe.json
 ```
-baseUri denotes type of component (e.g. event listener, event processor) and service name
-resource uri contains name of the destination (topic/queue).
-Media type contains name of the event/command that later needs to handled in a developer written handler, e.g:
+* `baseUri` denotes type of component (e.g. event listener, event processor) and service name.
+* resource uri contains name of the destination (topic/queue).
+* Media type(s) of the body contains name of the event/command that later need to handled in a developer written handler, e.g:
 
 ```
 @ServiceComponent(Component.EVENT_LISTENER)
