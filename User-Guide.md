@@ -1,10 +1,13 @@
 This section of the wiki contains information relevant to developers wishing to make use of the framework in their applications.
 
-# Adapters
+# Code generators
+
+There are several code generators available to generate adapters for incoming requests and clients for outgoing requests. The generated adapters and clients will be driven from RAML definitions of your service endpoints.
+The generators are for us with the [RAML Maven plugin](https://github.com/CJSCommonPlatform/raml-maven).
 
 ## REST adapter generator
 
-The REST adapter generator is for use with the [RAML Maven plugin](https://github.com/CJSCommonPlatform/raml-maven). It generates REST adapters for incoming REST requests, driven from RAML definitions of your service endpoints.
+The REST adapter generator generates REST adapters for incoming REST requests.
 
 ### Action mapping
 
@@ -54,6 +57,63 @@ For example:
             body:
                 application/vnd.user+json:
                 application/vnd.user-summary+json:
+```
+## Messaging adapter generator
+
+The messaging adapter generator generates messaging adapters for incoming JMS requests.
+Adapter generation is driven from a messaging RAML:
+
+```
+#%RAML 0.8
+title: Messaging RAML to generate Cakeshop event listener
+baseUri: message://event/listener/message/cakeshop
+version: v1
+/cakeshop.event:
+  post:
+    body:
+        application/vnd.cakeshop.recipe-added+json:
+            schema: !include json/schema/cakeshop.recipe-added.json
+            example: !include json/add-recipe.json
+```
+baseUri denotes type of component (e.g. event listener, event processor) and service name
+resource uri contains name of the destination (topic/queue).
+Media type contains name of the event/command that later needs to handled in a developer written handler, e.g:
+
+```
+@ServiceComponent(Component.EVENT_LISTENER)
+public class RecipeAddedEventListener {
+
+    @Handles("cakeshop.recipe-added")
+    public void handle(final JsonEnvelope envelope) {
+        //your code to handle recipe-added events
+    }
+}
+```
+
+It's also possible generate adapter that will handle all messages by specifing general json media type: application/json
+
+```
+#%RAML 0.8
+title: Messaging RAML to generate Cakeshop event listener
+baseUri: message://event/listener/message/cakeshop
+version: v1
+/cakeshop.event:
+  post:
+    body:
+        application/json:
+```
+
+Your handler to handle all events would then look like this:
+
+```
+@ServiceComponent(Component.EVENT_LISTENER)
+public class AllEventListener {
+
+    @Handles("*")
+    public void handle(final JsonEnvelope envelope) {
+        //your code to handle all events
+    }
+}
 ```
 
 # Logging
