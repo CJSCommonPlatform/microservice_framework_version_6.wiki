@@ -1,5 +1,3 @@
-# Messages
-
 A message is the basic unit of communication through the framework. Every event, command, query and response is considered within the framework as a message.
 
 Messages are represented as envelopes, which consist of two components:
@@ -9,7 +7,7 @@ Messages are represented as envelopes, which consist of two components:
 
 The payload could be anything; the fields it contains depend on the type of message. The metadata could also contain anything, but there are a set of specific fields that we use by convention, some of which are mandatory.
 
-## Metadata
+# Metadata
 
 Below are the metadata fields that are known by the framework:
 
