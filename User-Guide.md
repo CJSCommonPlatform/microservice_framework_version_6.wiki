@@ -24,6 +24,31 @@ Below are the metadata fields that are known by the framework:
 | clientCorrelationId | No | UUID | A correlation id supplied by the client if they need to track result of sending a message at a later point. |
 | causation | No | Array(UUID) | An list of message ids recording the cause of this message. When a new message is created as a consequence of another message, the id of the original message is appended to the causation id list and copied to the new message. |
 
+# JSON Representation
+
+When we represent a full envelope as JSON, we treat the payload as JSON object being represented, with an additional `_metadata` field containing the metadata. There is no specific field containing the payload. In order to extract the payload, you simply remove the `_metadata` field.
+
+The metadata fields described above are represented as nested fields. Below is an example showing how they are grouped and the JSON field names used for each:
+
+```
+{
+  "_metadata": {
+    "id": "861c9430-7bc6-4bf0-b549-6534394b8d65",
+    "name": "example-context.commands.example-command",
+    "correlation": {
+      "client": "d51597dc-2526-4c71-bd08-5031c79f11e1"
+    },
+    "context": {
+      "session": "45b0c3fe-afe6-4652-882f-7882d79eadd9",
+      "user": "72251abb-5872-46e3-9045-950ac5bae399"
+    },
+    "causation": ["163af847-effb-46a9-96bc-32a0f7526f99"]
+  },
+  "exampleId": "1c64d54d-03ce-4246-90c0-d74f5bd6df55",
+  "exampleField": "Example Value"
+}
+```
+
 # Code generators
 
 There are several code generators available to generate adapters for incoming requests and clients for outgoing requests. The generated adapters and clients will be driven from RAML definitions of your service endpoints.
