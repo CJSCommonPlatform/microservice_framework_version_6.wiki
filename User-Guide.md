@@ -1,5 +1,7 @@
 This section of the wiki contains information relevant to developers wishing to make use of the framework in their applications.
 
+* [[Messaging|Messaging]]
+
 # Code generators
 
 There are several code generators available to generate adapters for incoming requests and clients for outgoing requests. The generated adapters and clients will be driven from RAML definitions of your service endpoints.
