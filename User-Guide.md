@@ -1,6 +1,6 @@
 This section of the wiki contains information relevant to developers wishing to make use of the framework in their applications.
 
-* [[Messaging|Messaging]]
+* [[Messages|Messages]]
 
 # Code generators
 
