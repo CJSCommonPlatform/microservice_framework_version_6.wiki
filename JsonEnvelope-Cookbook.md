@@ -1,3 +1,6 @@
+### To create a full JsonEnvelope
+        
+
         final UUID correlationId = randomUUID();
         final UUID sessionId = randomUUID();
         final UUID userId = randomUUID();
