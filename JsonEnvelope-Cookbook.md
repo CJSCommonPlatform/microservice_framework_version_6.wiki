@@ -1,5 +1,7 @@
 ### To create a full JsonEnvelope
         
+    import static uk.gov.justice.services.messaging.DefaultJsonEnvelope.envelopeFrom;
+    import static uk.gov.justice.services.messaging.JsonObjectMetadata.metadataWithRandomUUID;
 
         final UUID correlationId = randomUUID();
         final UUID sessionId = randomUUID();
