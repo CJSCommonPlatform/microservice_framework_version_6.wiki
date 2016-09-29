@@ -1,4 +1,4 @@
-final UUID correlationId = randomUUID();
+        final UUID correlationId = randomUUID();
         final UUID sessionId = randomUUID();
         final UUID userId = randomUUID();
         final UUID streamId = randomUUID();
