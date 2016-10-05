@@ -20,16 +20,16 @@
 
 ### To assert a JsonEnvelope
 
-   import static com.jayway.jsonpath.matchers.JsonPathMatchers.withJsonPath;
-   import static org.hamcrest.CoreMatchers.equalTo;
-   import static org.hamcrest.CoreMatchers.is;
-   import static org.hamcrest.MatcherAssert.assertThat;
-   import static org.hamcrest.Matchers.allOf;
-   import static uk.gov.justice.services.messaging.DefaultJsonEnvelope.envelope;
-   import static uk.gov.justice.services.messaging.JsonObjectMetadata.metadataOf;
-   import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopeMatcher.jsonEnvelope;
-   import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopeMetadataMatcher.metadata;
-   import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopePayloadMatcher.payLoad;
+import static com.jayway.jsonpath.matchers.JsonPathMatchers.withJsonPath;
+import static org.hamcrest.CoreMatchers.equalTo;
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.allOf;
+import static uk.gov.justice.services.messaging.DefaultJsonEnvelope.envelope;
+import static uk.gov.justice.services.messaging.JsonObjectMetadata.metadataOf;
+import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopeMatcher.jsonEnvelope;
+import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopeMetadataMatcher.metadata;
+import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopePayloadMatcher.payLoad;
 
         final UUID commandId = UUID.randomUUID();
 
