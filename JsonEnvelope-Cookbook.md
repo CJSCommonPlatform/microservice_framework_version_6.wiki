@@ -18,3 +18,34 @@
                  .withPayloadOf("Example Value", "exampleField")
                  .build();
 
+### To assert a JsonEnvelope
+
+   import static com.jayway.jsonpath.matchers.JsonPathMatchers.withJsonPath;
+   import static org.hamcrest.CoreMatchers.equalTo;
+   import static org.hamcrest.CoreMatchers.is;
+   import static org.hamcrest.MatcherAssert.assertThat;
+   import static org.hamcrest.Matchers.allOf;
+   import static uk.gov.justice.services.messaging.DefaultJsonEnvelope.envelope;
+   import static uk.gov.justice.services.messaging.JsonObjectMetadata.metadataOf;
+   import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopeMatcher.jsonEnvelope;
+   import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopeMetadataMatcher.metadata;
+   import static uk.gov.justice.services.test.utils.core.matchers.JsonEnvelopePayloadMatcher.payLoad;
+
+        final UUID commandId = UUID.randomUUID();
+
+        final JsonEnvelope command = envelope()
+                .with(metadataOf(commandId, "command.name"))
+                .withPayloadOf("Fred", "firstname")
+                .withPayloadOf("Bloggs", "lastname")
+                .build();
+
+        assertThat(command, is(jsonEnvelope(
+                metadata()
+                        .withId(commandId)
+                        .withName("command.name"),
+                payLoad().isJson(allOf(
+                        withJsonPath("$.firstname", equalTo("Fred")),
+                        withJsonPath("$.lastname", equalTo("Bloggs"))
+                ))
+        )));
+
