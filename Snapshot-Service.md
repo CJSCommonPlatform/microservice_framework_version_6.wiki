@@ -9,3 +9,7 @@ When a command comes into the system, an aggregate is rebuilt from it's previous
 
 ### Writing a Snapshot
 Once the aggregate stream has been rebuilt the incoming command is converted to events, and these are applied on top of the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
+
+### Snapshot Strategy
+
+This is a class which defines the rule for when a new snapshot should be written. By default it requires a new snapshot to be written every fifty events.
