@@ -32,6 +32,10 @@ The entire aggregate is stored in the database as a Serialized Java object. This
 
 # Versioning
 
+# Implementing Snapshots in a Context
+
+# Maven pom.xml
+
 # Sequence Diagramme
 ## Writing
 ![](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/aggregate/diagrams/AggregateSnapshotStoreSequence.png?raw=true)
