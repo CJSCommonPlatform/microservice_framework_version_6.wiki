@@ -8,4 +8,4 @@ The Snapshot Service has two primary tasks: reading snapshots and writing snapsh
 When a command comes into the system, an aggregate is rebuilt from it's previously stored events. If a snapshot service is enabled for the aggregate, then the latest snapshot is read and any later events not present in the snapshot are applied. It is here that the efficiency gains from using snapshots will be seen. 
 
 ### Writing a Snapshot
-Once the stream has been rebuilt the command is converted to events and these are applied on top of the stream. If the _snapshot strategy_ determines that a new snapshot should be created then a new snapshot is be created and written.
+Once the aggregate stream has been rebuilt the incoming command is converted to events, and these are applied on top of the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
