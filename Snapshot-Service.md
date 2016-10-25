@@ -35,11 +35,13 @@ The entire aggregate is stored in the database as a Serialized Java object. This
 The aggregate is stored in one table in the viewstore database `snapshot`, which has the following structure:
 
 Column Name | Type       | Description
-------------|------------|------------------------------------------
+------------|------------|--------------------------------------------
 stream_id   | uuid       | the id of the associated stream
-version_id  | int        | the `serialVersionUID` of the aggregate
-type        | varchar    | the java classname of the aggregate
+version_id  | long       | the current version of the assocated stream
+type        | String     | the java classname of the aggregate
 aggregate   | byte array | the serialized bytecode of the aggregate
+
+`version_id` is the current version of the event stream. This will be incremented each time an event is appended to the stream and is used by the default _snapshot strategy_ to determine if a new snapshot should be created.
 
 The table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
 
@@ -54,6 +56,8 @@ All snapshots are actually the Java Serialized bytecode of the Aggregate Object.
 
 
 # Implementing Snapshots in a Context
+
+By default, all contexts use a Snapshot Service. The default version `DefaultAggregateService` is a 'do nothing' version of the Snapshot Service. To enable snapshots, then microservices needs to know to load `SnapshotAwareAggregateService' in the command handler rather than the default. Both classes implement the `AggregateService` interface. The `SnapshotAwareAggregateService' is loaded by using some CDI magic. `SnapshotAwareAggregateService' is contained in an optional microservices jar. If this jar is not on the classpath, then the default version is used,
 
 # Maven pom.xml
 
