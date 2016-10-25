@@ -32,16 +32,23 @@ This is a class which defines the rule for when a new snapshot should be written
 
 The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates must be Java Serializable. Secondly, there is the problem of Aggregates changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
 
-# Versioning
-All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. In this case, the Aggregate object would no longer be deserializable from the bytecode stored in the database. To avoid this problem, all Aggregates _must_ implement the Java `serialVersionUID`. If, when the Aggregate Object is deserialized, the `serialVersionUID` has changed, then the AggregateService will throw a `AggregateChangeDetectedException`. When this happens, the Snapshot Service assumes that all previous Aggregates are obsolete and are deleted from the database. The aggregate is then recreated from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
+The aggregate is stored in one table in the viewstore database `snapshot`, which has the following structure:
 
-Tables are created from liquibase scripts found in aggregate-snapshot-repository-liquibase. 
+> Column Name | Type | Description
+> ____________|______|____________
+>
+
+The table is created from liquibase scripts found in aggregate-snapshot-repository-liquibase. 
 
 To run liquibase to add the snapshot table to the viewstore database, firstly cd into the root of the microservices project and run the following command:
 
 `mvn -f aggregate-snapshot/aggregate-snapshot-repository-liquibase/pom.xml -Dliquibase.url=jdbc:postgresql://localhost:5432/${CONTEXT_NAME}viewstore -Dliquibase.username=${CONTEXT_NAME} -Dliquibase.password=${CONTEXT_NAME} -Dliquibase.logLevel=info resources:resources liquibase:update`
 
 where ${CONTEXT_NAME} is the name of the context you wish to update
+
+# Versioning
+All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. In this case, the Aggregate object would no longer be deserializable from the bytecode stored in the database. To avoid this problem, all Aggregates _must_ implement the Java `serialVersionUID`. If, when the Aggregate Object is deserialized, the `serialVersionUID` has changed, then the AggregateService will throw a `AggregateChangeDetectedException`. When this happens, the Snapshot Service assumes that all previous Aggregates are obsolete and are deleted from the database. The aggregate is then recreated from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
+
 
 # Implementing Snapshots in a Context
 
