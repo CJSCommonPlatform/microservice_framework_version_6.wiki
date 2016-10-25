@@ -25,3 +25,7 @@ This is a class which defines the rule for when a new snapshot should be written
 7. The command is converted into events and are applied to the event stream. This is the usual aggregate behaviour.
 8. The _Snapshot Strategy_ is read to determine if a new Snapshot should be written.
 9. If a new Snapshot should be written, then a new Snapshot is written to the snapshot database tables.
+
+# Storage
+
+The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates and Events must be Java Serializable. Secondly, there is the problem of Events changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
