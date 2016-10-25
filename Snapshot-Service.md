@@ -17,11 +17,11 @@ This is a class which defines the rule for when a new snapshot should be written
 # Happy Path
 
 1. A command comes in to the Command Handler.
-2. The Aggregate Service is queried to build the latest aggregate.
+2. The Aggregate Service is queried for the latest aggregate.
 3. The Aggregate Service gets the latest snapshot from the Snapshot tables.
-4. The latest snapshot is returned as a versioned aggregate.
+4. The latest Snapshot is returned as a versioned aggregate.
 5. The Aggregate is built from the latest returned Snapshot.
-6. The Event Log tables are read and any new events not present in the snapshot are appended to the stream.
-7. The command is converted into events and these are applied to the event stream.
-8. The _Snapshot Strategy_ is read and if it determines that a new Snapshot should be written...
-9. A new Snapshot is written to the snapshot database tables
+6. The Event Log tables are read and any new events not present in the snapshot are appended to the aggregate stream.
+7. The command is converted into events and are applied to the event stream. This is the usual aggregate behaviour.
+8. The _Snapshot Strategy_ is read to determine if a new Snapshot should be written.
+9. If a new Snapshot should be written, then a new Snapshot is written to the snapshot database tables.
