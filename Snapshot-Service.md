@@ -36,8 +36,8 @@ Tables are created from liquibase scripts found in aggregate-snapshot-repository
 
 To run liquibase to add the snapshot table to the viewstore database, firstly cd into the root of the microservices project and run the following command:
 
-`mvn -f aggregate-snapshot/aggregate-snapshot-repository-liquibase/pom.xml -Dliquibase.url=jdbc:postgresql://localhost:5432/${CONTEXT_NAME}viewstore -Dliquibase.username=${CONTEXT_NAME} -Dliquibase.password=${CONTEXT_NAME} -Dliquibase.logLevel=info resources:resources liquibase:update
-`
+`mvn -f aggregate-snapshot/aggregate-snapshot-repository-liquibase/pom.xml -Dliquibase.url=jdbc:postgresql://localhost:5432/${CONTEXT_NAME}viewstore -Dliquibase.username=${CONTEXT_NAME} -Dliquibase.password=${CONTEXT_NAME} -Dliquibase.logLevel=info resources:resources liquibase:update`
+
 where ${CONTEXT_NAME} is the name of the context you wish to update
 
 # Implementing Snapshots in a Context
