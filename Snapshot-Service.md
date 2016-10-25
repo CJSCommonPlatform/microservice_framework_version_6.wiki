@@ -35,6 +35,7 @@ The entire aggregate is stored in the database as a Serialized Java object. This
 The aggregate is stored in one table in the viewstore database `snapshot`, which has the following structure:
 
 Column Name | Type       | Description
+------------|------------|------------------------------------------
 stream_id   | uuid       | the id of the associated stream
 version_id  | int        | the `serialVersionUID` of the aggregate
 type        | varchar    | the java classname of the aggregate
