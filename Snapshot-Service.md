@@ -57,9 +57,19 @@ All snapshots are actually the Java Serialized bytecode of the Aggregate Object.
 
 # Implementing Snapshots in a Context
 
-By default, all contexts use a Snapshot Service. The default version `DefaultAggregateService` is a 'do nothing' version of the Snapshot Service. To enable snapshots, then microservices needs to know to load `SnapshotAwareAggregateService' in the command handler rather than the default. Both classes implement the `AggregateService` interface. The `SnapshotAwareAggregateService' is loaded by using some CDI magic. `SnapshotAwareAggregateService' is contained in an optional microservices jar. If this jar is not on the classpath, then the default version is used,
+By default, all contexts use a Snapshot Service. The default version `DefaultAggregateService` is a 'do nothing' version of the Snapshot Service. To enable snapshots, then microservices needs to know to load `SnapshotAwareAggregateService` in your command handler rather than the default. Both classes implement the `AggregateService` interface. The `SnapshotAwareAggregateService` is loaded by using some CDI magic. `SnapshotAwareAggregateService' is contained in an optional microservices jar: `aggregate-snapshot.jar`. If this jar is on the classpath, then as `SnapshotAwareAggregateService` has a higher priority than the default, then it will be injected into your command handler instead.
+
+## Snapshot Strategy
+
+This class is used to determine the frequency of when new snapshots are created. The default
 
 # Maven pom.xml
+
+><dependency>
+>    <groupId>uk.gov.justice.services</groupId>
+>    <artifactId>aggregate-snapshot-service</artifactId>
+>    <version>${project.version}</version>
+></dependency>
 
 # Sequence Diagramme
 ## Writing
