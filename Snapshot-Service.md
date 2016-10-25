@@ -34,4 +34,4 @@ The entire aggregate is stored in the database as a Serialized Java object. This
 
 # Sequence Diagramme
 ## Reading
-
+![](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/aggregate/diagrams/AggregateSnapshotStoreSequence.png?raw=true)
