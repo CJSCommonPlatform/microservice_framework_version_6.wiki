@@ -4,4 +4,8 @@ CQRS allows events to be replayed to recreate the current state of an aggregate.
 
 The Snapshot Service has two primary tasks: reading a snapshot and writing a snapshot: Reading occurs each time a command comes into the system. Writing happens according to the rules of the _snapshot strategy_.
 
-When a command comes into the system, an aggregate is rebuilt from it's previously stored events. If a snapshot service is enabled for the aggregate, then the latest snapshot is read and any later events not present in the snapshot are applied. It is here that the efficiency gains from using snapshots will be seen. Once the stream has been rebuilt the command is converted to events and these are applied on top of the stream. If the _snapshot strategy_ determines that a new snapshot should be created then a new snapshot is be created and written.
+### Reading a Snapshot
+When a command comes into the system, an aggregate is rebuilt from it's previously stored events. If a snapshot service is enabled for the aggregate, then the latest snapshot is read and any later events not present in the snapshot are applied. It is here that the efficiency gains from using snapshots will be seen. 
+
+### Writing a Snapshot
+Once the stream has been rebuilt the command is converted to events and these are applied on top of the stream. If the _snapshot strategy_ determines that a new snapshot should be created then a new snapshot is be created and written.
