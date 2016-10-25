@@ -29,3 +29,9 @@ This is a class which defines the rule for when a new snapshot should be written
 # Storage
 
 The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates and Events must be Java Serializable. Secondly, there is the problem of Events changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
+
+# Versioning
+
+# Sequence Diagramme
+## Reading
+
