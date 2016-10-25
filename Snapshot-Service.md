@@ -30,10 +30,10 @@ This is a class which defines the rule for when a new snapshot should be written
 
 # Storage
 
-The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates and Events must be Java Serializable. Secondly, there is the problem of Events changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
+The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates must be Java Serializable. Secondly, there is the problem of Aggregates changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
 
 # Versioning
-All snapshots are actually the Java Serialized bytecode of the Aggregate Object. The aggregate contains the event stream of all events and so, if an event should change, because of maybe a field added/removed or renamed, the object would no longer be able to be deserialised from the bytecode stored in the database. To avoid this problem, all Aggregates and their associated events _must_ implement the Java `serialVersionUID`
+All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. In this case, the Aggregate object would no longer be deserializable from the bytecode stored in the database. To avoid this problem, all Aggregates _must_ implement the Java `serialVersionUID`. If, when the Aggregate Object is deserialized, the `serialVersionUID` has changed, then the AggregateService will throw a `AggregateChangeDetectedException`. When this happens, the Snapshot Service assumes that all previous Aggregates are obsolete and are deleted from the database. The aggregate is then recreated from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
 
 Tables are created from liquibase scripts found in aggregate-snapshot-repository-liquibase. 
 
