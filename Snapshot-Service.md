@@ -35,9 +35,9 @@ The entire aggregate is stored in the database as a Serialized Java object. This
 The aggregate is stored in one table in the viewstore database `snapshot`, which has the following structure:
 
 Column Name | Type       | Description
-------------|------------|--------------------------------------------
+------------|------------|---------------------------------------------
 stream_id   | uuid       | the id of the associated stream
-version_id  | long       | the current version of the assocated stream
+version_id  | long       | the current version of the associated stream
 type        | String     | the java classname of the aggregate
 aggregate   | byte array | the serialized bytecode of the aggregate
 
@@ -61,15 +61,17 @@ By default, all contexts use a Snapshot Service. The default version `DefaultAgg
 
 ## Snapshot Strategy
 
-This class is used to determine the frequency of when new snapshots are created. The default
+This class is used to determine the frequency of when new snapshots are created. The default `DefaultSnapshotStrategy` uses the version_id from the database and creates a new snapshot after every 25 events are created. To 
 
-# Maven pom.xml
+## Maven pom.xml
 
-    `<dependency>
+Snapshot Service is enable simply by adding this dependency in the pom of the module containing the aggregate you intend to snapshot.
+
+    <dependency>
         <groupId>uk.gov.justice.services</groupId>
         <artifactId>aggregate-snapshot-service</artifactId>
         <version>${project.version}</version>
-    </dependency>`
+    </dependency>
 
 # Sequence Diagramme
 ## Writing
