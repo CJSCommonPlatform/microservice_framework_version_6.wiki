@@ -13,3 +13,8 @@ Once the aggregate stream has been rebuilt the incoming command is converted to 
 ### Snapshot Strategy
 
 This is a class which defines the rule for when a new snapshot should be written. By default it requires a new snapshot to be written every fifty events.
+
+# Happy Path
+
+1. A command comes in to the Command Handler
+2. The Snapshot tables are read and the latest snapshot is created as an object
