@@ -31,6 +31,7 @@ This is a class which defines the rule for when a new snapshot should be written
 The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates and Events must be Java Serializable. Secondly, there is the problem of Events changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
 
 # Versioning
+All snapshots are actually the Java Serialized bytecode of the Aggregate Object. The aggregate contains the event stream of all events and so, if an event should change, because of maybe a field added/removed or renamed, the object would no longer be able to be deserialised from the bytecode stored in the database. To avoid this problem, all Aggregates and their associated events _must_ implement the Java `serialVersionUID`
 
 Tables are created from liquibase scripts found in aggregate-snapshot-repository-liquibase. 
 
