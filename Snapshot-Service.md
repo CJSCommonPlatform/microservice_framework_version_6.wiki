@@ -65,11 +65,11 @@ This class is used to determine the frequency of when new snapshots are created.
 
 # Maven pom.xml
 
-`<dependency>`
-    `<groupId>uk.gov.justice.services</groupId>`
-    `<artifactId>aggregate-snapshot-service</artifactId>`
-    `<version>${project.version}</version>`
-`</dependency>`
+`<dependency>
+    <groupId>uk.gov.justice.services</groupId>
+    <artifactId>aggregate-snapshot-service</artifactId>
+    <version>${project.version}</version>
+</dependency>`
 
 # Sequence Diagramme
 ## Writing
