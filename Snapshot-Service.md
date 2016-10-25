@@ -16,5 +16,10 @@ This is a class which defines the rule for when a new snapshot should be written
 
 # Happy Path
 
-1. A command comes in to the Command Handler
-2. The Snapshot tables are read and the latest snapshot is created as an object
+1. A command comes in to the Command Handler.
+2. The Snapshot tables are read and the latest snapshot is created as an object.
+3. The snapshot is applied to the Event Stream.
+4. The Event Log tables are read and any new events not present in the snapshot are appended to the stream.
+5. The command is converted into events and these are applied to the event stream
+6. The _Snapshot Strategy_ is read and if it determines that a new Snapshot should be written...
+7. A new Snapshot is written to the snapshot database tables
