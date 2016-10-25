@@ -41,7 +41,7 @@ version_id  | int        | the `serialVersionUID` of the aggregate
 type        | varchar    | the java classname of the aggregate
 aggregate   | byte array | the serialized bytecode of the aggregate
 
-The table is created from liquibase scripts found in aggregate-snapshot-repository-liquibase. 
+The table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
 
 To run liquibase to add the snapshot table to the viewstore database, firstly cd into the root of the microservices project and run the following command:
 
