@@ -51,6 +51,7 @@ _`version_id` is the version of the event stream at the time the snapshot was wr
 
 Should the insert into the Snapshot table fail, the application will handle the exception silently: without blocking or failing. An error message will be written to the logs.
 
+### Creating the Snapshot table
 The Snapshot table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
 
 To run liquibase to add the snapshot table to the viewstore database, firstly cd into the root of the microservices project and run the following command:
