@@ -21,9 +21,6 @@ This is a class which defines the rule for when a new snapshot should be written
 In this case the AggregateService will simply instantiate a new Aggregate from it's java Class Object using reflection.
 
 # Walkthrough
-
-## Happy Path
-
 1. A command comes in to the Command Handler.
 2. The Aggregate Service is queried for the latest aggregate.
 3. The Aggregate Service gets the latest snapshot from the Snapshot tables.
