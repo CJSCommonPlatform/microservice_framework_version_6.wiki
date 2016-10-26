@@ -4,8 +4,12 @@ CQRS allows events to be replayed to recreate the current state of an aggregate.
 
 The Snapshot Service has two primary tasks: reading snapshots and writing snapshots: Reading occurs each time a command comes into the system. Writing does not occur each time, but is written only if the the rules determined by a _snapshot strategy_ require it.
 
+### Snapshots and Aggregates
+
+A snapshot is simply a java serialized Aggregate. It is read from the database and deserialized into the Aggregate which is then returned by the aggregate service.
+
 ### Reading a Snapshot
-Once a CommandHandler receives a command, an aggregate is rebuilt from it's previously stored events. If the snapshot service is enabled, then the latest snapshot is read and deserialized into and aggregate. Any later events not present in the snapshot are then appended to the stream. It is here that the efficiency gains from using snapshots will be seen. 
+Once a CommandHandler receives a command, an aggregate is rebuilt from it's previously stored events. If the snapshot service is enabled, then the latest snapshot is read and deserialized into your Aggregate. Any later events not present in the snapshot are then appended to the stream. It is here that the efficiency gains from using snapshots are seen. 
 
 ### Writing a Snapshot
 Once the aggregate has been rebuilt the incoming command is converted to events, and these are then appended to the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
@@ -30,7 +34,7 @@ This is a class which defines the rule for when a new snapshot should be written
 
 # Storage
 
-The entire aggregate is stored in the database as a Serialized Java object. This introduces several problems. Firstly, it means that all Aggregates must be Java Serializable. Secondly, there is the problem of Aggregates changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
+The entire aggregate is stored in the database as a Serialized Java object, and on reading is deserialized back into the Aggregate Object. This introduces two issues: firstly, it means that all Aggregates must be Java Serializable, secondly, there is the problem of Aggregates changing over time: fields can be added or renamed. This is solved by introducing the concept of _Versioning_.
 
 The aggregate is stored in one table in the viewstore database `snapshot`, which has the following structure:
 
@@ -52,7 +56,7 @@ To run liquibase to add the snapshot table to the viewstore database, firstly cd
 where ${CONTEXT_NAME} is the name of the context you wish to update
 
 # Versioning
-All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. This means that the Aggregate object would no longer be deserializable from the database bytecode. To solve this, all Aggregates must be versioned. This is done by implementing Java `serialVersionUID` in the Aggregate class. If on deserialization, the `serialVersionUID` has changed, the AggregateService throws an `AggregateChangeDetectedException`. The Snapshot Service then assumes that all previous Aggregates are obsolete and they are then deleted from the database. The aggregate is subsequently rebuilt from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
+All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. This means that the Aggregate object would no longer be deserializable from the database bytecode. To resolve this, all Aggregates must be versioned. This is done by implementing Java `serialVersionUID` in the Aggregate class. If on deserialization, the `serialVersionUID` has changed, the AggregateService throws an `AggregateChangeDetectedException`. The Snapshot Service then assumes that all previous Aggregates are now obsolete and they are deleted from the database. The aggregate is subsequently rebuilt from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
 
 # Implementing Snapshots in a Context
 
@@ -75,7 +79,7 @@ This class is used to determine the frequency of when new snapshots are created.
 
 ## Maven pom.xml
 
-Snapshot Service is enable simply by adding this dependency in the pom of the module containing the aggregate you intend to snapshot.
+Snapshot Service is enable simply by adding this dependency in the pom of the module containing the Aggregate you intend to snapshot.
 
     <dependency>
         <groupId>uk.gov.justice.services</groupId>
