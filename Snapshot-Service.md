@@ -54,6 +54,17 @@ where ${CONTEXT_NAME} is the name of the context you wish to update
 # Versioning
 All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. This means that the Aggregate object would no longer be deserializable from the database bytecode. To solve this, all Aggregates must be versioned. This is done by implementing Java `serialVersionUID` in the Aggregate class. If on deserialization, the `serialVersionUID` has changed, the AggregateService throws an `AggregateChangeDetectedException`. The Snapshot Service then assumes that all previous Aggregates are obsolete and they are then deleted from the database. The aggregate is subsequently rebuilt from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
 
+    @ApplicationScoped
+    @Alternative
+    @Priority(100)
+    public class MySnapshotStrategy implements SnapshotStrategy {
+    
+        @Override
+        public boolean shouldCreateSnapshot(final long aggregateVersionId, final long snapshotVersionId) {
+            return true;
+        }
+    }
+
 
 # Implementing Snapshots in a Context
 
@@ -61,7 +72,7 @@ By default, all contexts use a Snapshot Service. The default version `DefaultAgg
 
 ## Snapshot Strategy
 
-This class is used to determine the frequency of when new snapshots are created. The default `DefaultSnapshotStrategy` uses the version_id from the database and creates a new snapshot after every 25 events are created. To 
+This class is used to determine the frequency of when new snapshots are created. The default `DefaultSnapshotStrategy` uses the version_id from the database and creates a new snapshot after every 25 events are created. To implement a custom `SnapshotStrategy`, implement the SnapshotStrategy interface and mark your new class with a higher priority than `DefaultSnapshotStrategy`. CDI should then inject your custom `SnapshotStrategy` into the DefaultSnapshotService.
 
 ## Maven pom.xml
 
