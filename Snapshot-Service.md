@@ -6,7 +6,7 @@ The Snapshot Service has two primary tasks: reading snapshots and writing snapsh
 
 ### Snapshots and Aggregates
 
-A snapshot is simply a java serialized Aggregate. It is read from the database and deserialized into the Aggregate which is then returned by the aggregate service.
+A Snapshot is simply the serialized Java Bytecode of your Aggregate Object. It is deserialized from the database and returned by the aggregate service.
 
 ### Reading a Snapshot
 Once a CommandHandler receives a command, an aggregate is rebuilt from it's previously stored events. If the snapshot service is enabled, then the latest snapshot is read and deserialized into your Aggregate. Any later events not present in the snapshot are then appended to the stream. It is here that the efficiency gains from using snapshots are seen. 
@@ -17,6 +17,9 @@ Once the aggregate has been rebuilt the incoming command is converted to events,
 ### Snapshot Strategy
 
 This is a class which defines the rule for when a new snapshot should be written. By default it requires a new snapshot to be written every twenty five events.
+
+### Snapshots Not Implemented
+In this case the AggregateService will simply instantiate a new Aggregate from it's java Class Object using reflection.
 
 # Walkthrough
 
