@@ -48,9 +48,11 @@ version_id  | long       | the current version of the associated stream
 type        | String     | the java classname of the aggregate
 aggregate   | byte array | the serialized bytecode of the aggregate
 
-_`version_id` is the current version of the event stream. This will be incremented each time an event is appended to the stream and is used by the default _snapshot strategy_ to determine if a new snapshot should be created._
+_`version_id` is the version of the event stream at the time the snapshot was written. It is used by the default _snapshot strategy_ to determine if a new snapshot should be created._
 
-The table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
+Should the insert into the Snapshot table fail, then the application handles the exception silently and without blocking or failing. An error message will be written to the logs.
+
+The Snapshot table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
 
 To run liquibase to add the snapshot table to the viewstore database, firstly cd into the root of the microservices project and run the following command:
 
