@@ -12,7 +12,7 @@ Once the aggregate has been rebuilt the incoming command is converted to events,
 
 ### Snapshot Strategy
 
-This is a class which defines the rule for when a new snapshot should be written. By default it requires a new snapshot to be written every fifty events.
+This is a class which defines the rule for when a new snapshot should be written. By default it requires a new snapshot to be written every twenty five events.
 
 # Walkthrough
 
