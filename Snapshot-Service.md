@@ -1,6 +1,6 @@
 # Overview
 
-CQRS and Event-Sourcing allows events to be replayed to recreate the current state of an aggregate. However, as the number of events to be replayed increases, this operation can become more and more resource intensive. Snapshots allow the state of an aggregate to be captured at regular intervals, ensuring that only a small number of events would need to be replayed after the latest snapshot is applied.
+CQRS and Event-Sourcing allows events to be replayed to recreate the current state of an aggregate. However, as the number of events to be replayed increases, this operation can become increasingly resource intensive. Snapshots allow the state of an aggregate to be captured at regular intervals, ensuring that only a small number of events would need to be replayed after the latest snapshot is applied.
 
 The Snapshot Service has two primary tasks: reading snapshots and writing snapshots: Reading occurs each time a command comes into the system. Writing does not occur each time, but is written only if the the rules determined by a _snapshot strategy_ require it.
 
@@ -15,7 +15,6 @@ Once a CommandHandler receives a command, an aggregate is rebuilt from it's prev
 Once the aggregate has been rebuilt the incoming command is converted to events, and these are then appended to the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
 
 ### Snapshot Strategy
-
 This is a class which defines the rule for when a new snapshot should be written. By default it requires a new snapshot to be written every twenty five events.
 
 ### Snapshots Not Implemented
@@ -50,7 +49,7 @@ aggregate   | byte array | the serialized bytecode of the aggregate
 
 _`version_id` is the version of the event stream at the time the snapshot was written. It is used by the default _snapshot strategy_ to determine if a new snapshot should be created._
 
-Should the insert into the Snapshot table fail, then the application handles the exception silently and without blocking or failing. An error message will be written to the logs.
+Should the insert into the Snapshot table fail, the application will handle the exception silently: without blocking or failing. An error message will be written to the logs.
 
 The Snapshot table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
 
@@ -63,12 +62,11 @@ where ${CONTEXT_NAME} is the name of the context you wish to update
 # Versioning
 All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. This means that the Aggregate object would no longer be deserializable from the database bytecode. To resolve this, all Aggregates must be versioned: by implementing Java `serialVersionUID` in the Aggregate class. If on deserialization, the `serialVersionUID` has changed, the AggregateService throws an `AggregateChangeDetectedException`. The Snapshot Service then assumes that all previous Aggregates are now obsolete and they are deleted from the database. The Aggregate is subsequently rebuilt from the entire event log and the latest version of the Aggregate is stored as a new Snapshot.
 
-# Implementing Snapshots in a Context
+# Implementing Snapshots
 
 By default, all contexts use a Snapshot Service. The default version `DefaultAggregateService` is a 'do nothing' version of the Snapshot Service. To enable snapshots, then microservices needs to know to load `SnapshotAwareAggregateService` in your command handler rather than the default. Both classes implement the `AggregateService` interface. The `SnapshotAwareAggregateService` is loaded by using some CDI magic. `SnapshotAwareAggregateService' is contained in an optional microservices jar: `aggregate-snapshot.jar`. If this jar is on the classpath, then as `SnapshotAwareAggregateService` has a higher priority than the default, then it will be injected into your command handler instead.
 
 ## Snapshot Strategy
-
 This class is used to determine the frequency of when new snapshots are created. The default `DefaultSnapshotStrategy` uses the version_id from the database and creates a new snapshot after every 25 events are created. To implement a custom `SnapshotStrategy`, implement the SnapshotStrategy interface and mark your new class with a higher priority than `DefaultSnapshotStrategy`. CDI should then inject your custom `SnapshotStrategy` into the DefaultSnapshotService.
 
     @ApplicationScoped
