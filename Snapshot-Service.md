@@ -83,7 +83,7 @@ Snapshot Service is enable simply by adding this dependency in the pom of the mo
         <version>${project.version}</version>
     </dependency>
 
-# Sequence Diagramme
+# Sequence Diagram
 ## Writing
 ![](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/aggregate/diagrams/AggregateSnapshotStoreSequence.png?raw=true)
 
