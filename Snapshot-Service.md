@@ -1,15 +1,15 @@
 # Overview
 
-CQRS allows events to be replayed to recreate the current state of an aggregate. However, as the number of events to be replayed increases, this operation can become more and more resource intensive. Snapshots allow the state of an aggregate to be captured at regular intervals, ensuring that only a small number of events would need to be replayed after the latest snapshot is applied.
+CQRS and Event-Sourcing allows events to be replayed to recreate the current state of an aggregate. However, as the number of events to be replayed increases, this operation can become more and more resource intensive. Snapshots allow the state of an aggregate to be captured at regular intervals, ensuring that only a small number of events would need to be replayed after the latest snapshot is applied.
 
 The Snapshot Service has two primary tasks: reading snapshots and writing snapshots: Reading occurs each time a command comes into the system. Writing does not occur each time, but is written only if the the rules determined by a _snapshot strategy_ require it.
 
 ### Snapshots and Aggregates
 
-A Snapshot is simply the serialized Java Bytecode of your Aggregate Object. It is deserialized from the database and returned by the aggregate service.
+A Snapshot is simply the serialized Java Bytecode of your Aggregate Object. It is deserialized from the database and returned by the snapshot repository, to be used by the aggregate service.
 
 ### Reading a Snapshot
-Once a CommandHandler receives a command, an aggregate is rebuilt from it's previously stored events. If the snapshot service is enabled, then the latest snapshot is read and deserialized into your Aggregate. Any later events not present in the snapshot are then appended to the stream. It is here that the efficiency gains from using snapshots are seen. 
+Once a CommandHandler receives a command, an aggregate is rebuilt from it's previously stored events. If the snapshot service is enabled, then the latest snapshot is read and deserialised to create your base Aggregate. Any later events not present in the snapshot are then retrieved from the event-store and applied to the aggregate. It is here that the efficiency gains from using snapshots are seen. 
 
 ### Writing a Snapshot
 Once the aggregate has been rebuilt the incoming command is converted to events, and these are then appended to the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
@@ -30,7 +30,7 @@ In this case the AggregateService will simply instantiate a new Aggregate from i
 3. The Aggregate Service gets the latest snapshot from the Snapshot tables.
 4. The latest Snapshot is returned as a versioned aggregate.
 5. The Aggregate is built from the latest returned Snapshot.
-6. The Event Log tables are read and any new events not present in the snapshot are appended to the aggregate stream.
+6. The Event Log tables are read and any new events not present in the snapshot are applied to the aggregate.
 7. The command is converted into events and are applied to the event stream. This is the usual aggregate behaviour.
 8. The _Snapshot Strategy_ is read to determine if a new Snapshot should be written.
 9. If a new Snapshot should be written, then a new Snapshot is written to the snapshot database tables.
