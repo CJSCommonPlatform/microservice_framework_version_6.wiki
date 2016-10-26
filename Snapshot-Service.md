@@ -54,6 +54,14 @@ where ${CONTEXT_NAME} is the name of the context you wish to update
 # Versioning
 All snapshots are actually the Java Serialized bytecode of the Aggregate Object. However, Aggregates can change over time: fields can be added/removed or renamed. This means that the Aggregate object would no longer be deserializable from the database bytecode. To solve this, all Aggregates must be versioned. This is done by implementing Java `serialVersionUID` in the Aggregate class. If on deserialization, the `serialVersionUID` has changed, the AggregateService throws an `AggregateChangeDetectedException`. The Snapshot Service then assumes that all previous Aggregates are obsolete and they are then deleted from the database. The aggregate is subsequently rebuilt from the entire event log and the latest version of the Aggregate is stored as a new snapshot.
 
+# Implementing Snapshots in a Context
+
+By default, all contexts use a Snapshot Service. The default version `DefaultAggregateService` is a 'do nothing' version of the Snapshot Service. To enable snapshots, then microservices needs to know to load `SnapshotAwareAggregateService` in your command handler rather than the default. Both classes implement the `AggregateService` interface. The `SnapshotAwareAggregateService` is loaded by using some CDI magic. `SnapshotAwareAggregateService' is contained in an optional microservices jar: `aggregate-snapshot.jar`. If this jar is on the classpath, then as `SnapshotAwareAggregateService` has a higher priority than the default, then it will be injected into your command handler instead.
+
+## Snapshot Strategy
+
+This class is used to determine the frequency of when new snapshots are created. The default `DefaultSnapshotStrategy` uses the version_id from the database and creates a new snapshot after every 25 events are created. To implement a custom `SnapshotStrategy`, implement the SnapshotStrategy interface and mark your new class with a higher priority than `DefaultSnapshotStrategy`. CDI should then inject your custom `SnapshotStrategy` into the DefaultSnapshotService.
+
     @ApplicationScoped
     @Alternative
     @Priority(100)
@@ -64,15 +72,6 @@ All snapshots are actually the Java Serialized bytecode of the Aggregate Object.
             return true;
         }
     }
-
-
-# Implementing Snapshots in a Context
-
-By default, all contexts use a Snapshot Service. The default version `DefaultAggregateService` is a 'do nothing' version of the Snapshot Service. To enable snapshots, then microservices needs to know to load `SnapshotAwareAggregateService` in your command handler rather than the default. Both classes implement the `AggregateService` interface. The `SnapshotAwareAggregateService` is loaded by using some CDI magic. `SnapshotAwareAggregateService' is contained in an optional microservices jar: `aggregate-snapshot.jar`. If this jar is on the classpath, then as `SnapshotAwareAggregateService` has a higher priority than the default, then it will be injected into your command handler instead.
-
-## Snapshot Strategy
-
-This class is used to determine the frequency of when new snapshots are created. The default `DefaultSnapshotStrategy` uses the version_id from the database and creates a new snapshot after every 25 events are created. To implement a custom `SnapshotStrategy`, implement the SnapshotStrategy interface and mark your new class with a higher priority than `DefaultSnapshotStrategy`. CDI should then inject your custom `SnapshotStrategy` into the DefaultSnapshotService.
 
 ## Maven pom.xml
 
