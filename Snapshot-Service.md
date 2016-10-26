@@ -5,10 +5,10 @@ CQRS allows events to be replayed to recreate the current state of an aggregate.
 The Snapshot Service has two primary tasks: reading snapshots and writing snapshots: Reading occurs each time a command comes into the system. Writing does not occur each time, but is written only if the the rules determined by a _snapshot strategy_ require it.
 
 ### Reading a Snapshot
-When a command comes into the system, an aggregate is rebuilt from it's previously stored events. If a snapshot service is enabled for the aggregate, then the latest snapshot is read and any later events not present in the snapshot are applied. It is here that the efficiency gains from using snapshots will be seen. 
+Once a CommandHandler receives a command, an aggregate is rebuilt from it's previously stored events. If the snapshot service is enabled, then the latest snapshot is read and deserialized into and aggregate. Any later events not present in the snapshot are then appended to the stream. It is here that the efficiency gains from using snapshots will be seen. 
 
 ### Writing a Snapshot
-Once the aggregate stream has been rebuilt the incoming command is converted to events, and these are applied on top of the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
+Once the aggregate has been rebuilt the incoming command is converted to events, and these are then appended to the stream. If the _snapshot strategy_ determines that a new snapshot should be created, then a new snapshot is written.
 
 ### Snapshot Strategy
 
@@ -41,7 +41,7 @@ version_id  | long       | the current version of the associated stream
 type        | String     | the java classname of the aggregate
 aggregate   | byte array | the serialized bytecode of the aggregate
 
-`version_id` is the current version of the event stream. This will be incremented each time an event is appended to the stream and is used by the default _snapshot strategy_ to determine if a new snapshot should be created.
+_`version_id` is the current version of the event stream. This will be incremented each time an event is appended to the stream and is used by the default _snapshot strategy_ to determine if a new snapshot should be created._
 
 The table is created from liquibase scripts found in **aggregate-snapshot-repository-liquibase**. 
 
