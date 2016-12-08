@@ -18,6 +18,24 @@
                  .withPayloadOf("Example Value", "exampleField")
                  .build();
 
+
+### To create an envelope with an array
+    final JsonEnvelope envelope = DefaultJsonEnvelope.envelopeFrom(
+                JsonObjectMetadata.metadataWithRandomUUID("some-command-name")
+                        .withUserId(USER_ID.toString()),
+                Json.createObjectBuilder()
+                        .add("myArray", Json.createArrayBuilder()
+                                .add(Json.createObjectBuilder()
+                                        .add("firstName", "Fred")
+                                        .add("lastName", "Boggs")
+                                        .build())
+                                .add(Json.createObjectBuilder()
+                                        .add("firstName", "Mavis")
+                                        .add("lastName", "Davies")
+                                        .build())
+                                .build())
+                        .build());
+
 ### To assert a JsonEnvelope
 
     import static com.jayway.jsonpath.matchers.JsonPathMatchers.withJsonPath;
