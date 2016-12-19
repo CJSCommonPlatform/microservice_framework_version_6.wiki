@@ -10,6 +10,14 @@ The generated clients are written to the **target/generated-sources** directory 
 
 To use one of the generated clients you need to use the **@Inject** annotation over either a [Requester](https://github.com/CJSCommonPlatform/microservice_framework/blob/5d2a18e01a4dea0b9c686b7d3d29aaeae80685aa/core/src/main/java/uk/gov/justice/services/core/dispatcher/Requester.java) or [Sender](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/core/src/main/java/uk/gov/justice/services/core/sender/Sender.java) interface, depending on whether synchronous or asynchronous communications are required.
 
+    @Inject
+    Requester requester;
+
+    @Handles("example.get-recipe")
+    public JsonEnvelope getRecipe(final JsonEnvelope query) {
+        return requester.request(query);
+    }
+
 ### Binding Annotations
 The framework will bind and inject the appropriate client to the implementing class through the use of framework annotations coupled with the POM configuration (Details below). Either the @ServiceComponent or @FrameworkComponent annotation should be present on the class or directly on the injected Requester/Sender member variable. Where the client injection is occurring within one of the core ServiceComponent services (e.g. in a handler class) then the @ServiceComponent annotation should be used, whereas the @FrameworkComponent is used for injecting in all other classes.
 
