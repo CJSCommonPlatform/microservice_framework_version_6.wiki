@@ -22,6 +22,9 @@ To use one of the generated clients you need to use the **@Inject** annotation o
         }
     }
 
+### Usage/Implementation
+The framework uses the JsonEnvelope (passed as the parameter) to determine which endpoint a message should be sent to. The name of the action defines the endpoint and the payload will become the payload of the message with any URL parameters extracted as required. In the example above the api and controller have identical RAML definitions for the "example.get-recipe" endpoint therefore the original envelope can be passed through without modifications. Typically the [Enveloper](https://github.com/CJSCommonPlatform/microservice_framework/blob/154f7d768221fad5fe11d9dde623800c8e88cbfe/core/src/main/java/uk/gov/justice/services/core/enveloper/Enveloper.java) should be used to generate a new envelope with the required information.
+
 ### Binding Annotations
 The framework will bind and inject the appropriate client to the implementing class through the use of framework annotations coupled with the POM configuration (Details below). Either the @ServiceComponent or @FrameworkComponent annotation should be present on the class or directly on the injected Requester/Sender member variable. Where the client injection is occurring within one of the core ServiceComponent services (e.g. in a handler class) then the @ServiceComponent annotation should be used, whereas the @FrameworkComponent is used for injecting in all other classes.
 
