@@ -51,7 +51,29 @@ The framework will bind and inject the appropriate client to the implementing cl
     }
 
 ## POM configuration
-Depend on RAML
-@ServiceCOmponent, property etc.
+To generate the client beans from the target service RAML definition we must use the raml-maven-plugin, and either the rest-client-generator or messaging-client-generator depending on whether the Requester or Sender is required respectively. Much of the configuration is common, with the following example focusing on the key variables, which are the RAML dependencies for the target service and the **serviceComponent** property that is used in the annotation bindings. For the complete configuration see the example-application [pom.xml](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/example-context/example-service/example-query/example-query-api/pom.xml)
 
-## Usage
+    <plugin>
+        <groupId>uk.gov.justice.maven</groupId>
+        <artifactId>raml-maven-plugin</artifactId>
+        <executions>
+            <execution>
+                <id>rest-client-generator</id>
+                <configuration>
+                    <generatorProperties>
+                        <serviceComponent>QUERY_API</serviceComponent>
+                    </generatorProperties>
+                </configuration>
+            </execution>
+        </executions>
+        <dependencies>
+            <dependency>
+                <groupId>uk.gov.justice.services.example</groupId>
+                <artifactId>example-query-controller</artifactId>
+                <version>${project.version}</version>
+                <classifier>raml</classifier>
+            </dependency>
+        </dependencies>
+    </plugin>
+
+The tiers/layering of the framework as demonstrated by the module structure in the example application show that the Query API service will communicate with the Query Controller, so it is the query-controller RAML dependency that is defined. Being the query column this messaging format is synchronous so we need a rest generator which will back the injected Requester.
