@@ -6,7 +6,7 @@ Each service defines its API through its RAML definition(s) and the framework is
 ## Generating Clients
 The framework can generate clients to communicate with a service, based on its RAML definitions. This avoids the need for manually creating REST or JMS clients for allowing cross service communications. 
 
-The generated clients are written to the **target/generated-sources** directory and should not be altered manually as any changes will be overwritten. These clients are deployed as CDI beans to be injected and used as required within your service.
+The generated clients are written to the **target/generated-sources** directory and should not be altered manually as any changes will be overwritten. These clients are available as CDI beans within the application context ready to be injected and used as required within your service.
 
 To use one of the generated clients you need to use the **@Inject** annotation over either a [Requester](https://github.com/CJSCommonPlatform/microservice_framework/blob/5d2a18e01a4dea0b9c686b7d3d29aaeae80685aa/core/src/main/java/uk/gov/justice/services/core/dispatcher/Requester.java) or [Sender](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/core/src/main/java/uk/gov/justice/services/core/sender/Sender.java) interface, depending on whether synchronous or asynchronous communications are required.
 
