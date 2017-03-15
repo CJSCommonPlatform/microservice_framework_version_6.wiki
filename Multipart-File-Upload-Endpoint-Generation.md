@@ -18,7 +18,7 @@ As of version 1.5, the Framework now allows Multipart endpoints for file upload 
             # This name is the name of the file part and, once the file is stored and 
             # we have an id for the file, will be used as the name of the field 
             # containing the file id in your JsonEnvelope
-            caseId:  
+            caseFileId:  
               description: The id of the newly stored case document
               type: file
       responses:
