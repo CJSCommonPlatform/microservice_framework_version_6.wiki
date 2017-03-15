@@ -88,7 +88,7 @@ The handler will be discovered at startup using the command name in the method's
 
 To aid integration tests for your endpoint there is a test client class in test-utils:
 
-    uk.gov.justice.services.test.utils.core.rest.MultipartRestClient
+[uk.gov.justice.services.test.utils.core.rest.MultipartRestClient](https://github.com/CJSCommonPlatform/test-utils/blob/master/test-utils-core/src/main/java/uk/gov/justice/services/test/utils/core/rest/MultipartRestClient.java)
 
 ### To Use:
           final String url = ...
