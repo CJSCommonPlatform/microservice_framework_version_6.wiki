@@ -12,7 +12,6 @@ As of version 1.5, the Framework now allows Multipart endpoints for file upload 
           name: staging.command.upload-case-documents
         ...
       body:
-
         multipart/form-data:
           formParameters:
             # This name is the name of the file part and, once the file is stored and 
@@ -20,7 +19,7 @@ As of version 1.5, the Framework now allows Multipart endpoints for file upload 
             # containing the file id in your JsonEnvelope
             caseFileId:  
               description: The id of the newly stored case document
-              type: file
+              type: file # this is mandatory and must always be set to 'file'
       responses:
         202:
           description: Request accepted
@@ -28,3 +27,5 @@ As of version 1.5, the Framework now allows Multipart endpoints for file upload 
           description: Bad Request
         500:
           description: Internal Server Error
+
+This pretty much matches the RAML for other endpoint generation. It starts with the URL path (with any path parameters) and contains the mapping to your command name: in this case **staging.command.upload-case-documents**. However the requestType must be **multipart/form-data**
