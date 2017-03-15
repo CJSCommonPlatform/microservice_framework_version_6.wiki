@@ -57,13 +57,19 @@ In a similar way to the other endpoints, a handler class needs to be created:
 
         @Handles("staging.command.upload-case-documents")
         public void uploadFile(final JsonEnvelope command)  {
-
+            
+            // the JsonEnvelope will contain both path parameters and the id of the new file
             final JsonObject payload = command.payloadAsJsonObject();
+
+            // path parameter from the url
             final String caseId = payload.getString("caseId");
-            final String fileId = payload.getString("file");
 
-           // 
+            // the id of the newly stored file. The field name is specified in the RAML
+            // and is the name of the file part
+            final String caseFileId = payload.getString("caseFileId");
 
-          sender.send(jsonEnvelope);
+           // do any required logic...
+
+           sender.send(jsonEnvelope);
         }
     }
