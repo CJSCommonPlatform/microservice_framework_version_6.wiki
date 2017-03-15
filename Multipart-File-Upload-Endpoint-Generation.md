@@ -32,6 +32,9 @@ This pretty much matches the RAML for other endpoint generation. It starts with 
 
 The requestType must always be **multipart/form-data**
 
-Next is the **body**. This too must be **multipart/form-data**. Then the form parameters which must contain one form parameter who's name is the name used for the file part/field name in the JsonEnvelope. 
+Next is the **body**. This too must be **multipart/form-data**. Then the form parameters which must contain one form parameter who's name is the name used for the file part/field name in the JsonEnvelope. In this case the name is set to **caseFileId** 
 
 The **type** of the form parameter must be set to file. This is required by RAML to let it know we are dealing with a multipart endpoint here 
+
+## filePartName/fieldName
+The endpoint generation needs to link the file part name in the multipart request with a name for the fileId field in the resuting JsonEnvelope. It is very important therefore, to ensure that the form parameter name in the RAML and the filePart name in your rest client match. Failure to ensure they match will result in a BadRequestException and a HTTP 400 as a response
