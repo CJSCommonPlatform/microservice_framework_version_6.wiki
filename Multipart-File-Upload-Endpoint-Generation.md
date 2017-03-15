@@ -73,6 +73,17 @@ In a similar way to the other endpoints, a handler class needs to be created:
 
 The handler will be discovered at startup using the command name in the method's annotation. The JsonEnvelope containing path parameters and the file id can then be passed to the lower tiers in the usual way.
 
+## Maven
+
+        <dependency>
+            <groupId>uk.gov.justice.services</groupId>
+            <artifactId>rest-adapter-file-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>uk.gov.justice.services</groupId>
+            <artifactId>file-service-persistence-postgres</artifactId>
+        </dependency>
+
 ## Testing/client
 
 To aid integration tests for your endpoint there is a test client class in test-utils:
