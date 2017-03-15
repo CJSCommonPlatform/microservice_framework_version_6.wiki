@@ -76,6 +76,24 @@ The handler will be discovered at startup using the command name in the method's
 ## Testing/client
 
 To aid integration tests for your endpoint there is a test client class in test-utils:
+
     uk.gov.justice.services.test.utils.core.rest.MultipartRestClient
 
-
+### To Use:
+          final String url = ...
+          final String filename = ...
+          final String filePartName = ... // this must match the form parameter name in the RAML. In our case **caseFileId**
+ 
+          final File file = ...
+ 
+          try(final InputStream inputStream = new FileInputStream(file)) {
+ 
+               final MultipartRestClient multipartRestClient = new MultipartRestClient();
+ 
+               final FilePart filePart = new FilePart(
+                   filePartName,
+                   filename,
+                   inputStream);
+ 
+               final HttpResponse response = multipartRestClient.post(filePart, url);
+          }
