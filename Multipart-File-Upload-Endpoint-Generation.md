@@ -85,7 +85,7 @@ To aid integration tests for your endpoint there is a test client class in test-
        
           // this must match the form parameter name in the RAML, and will be the 
           // field name of the new file id in the Handler's JsonEnvelope. In our case
-          // the name should be **caseFileId**
+          // the name should be 'caseFileId'
           final String filePartName = ... 
  
           final File file = ...
