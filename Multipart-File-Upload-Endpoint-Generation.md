@@ -1,4 +1,4 @@
-As of version 1.5, the Framework now allows Multipart endpoints for file upload to be generated using RAML in a similar way to the other endpoint generation.
+As of version 1.5, the Framework now allows Multipart endpoints for file upload to be generated using RAML in a similar way to the other endpoint's generation.
 
 The endpoint is specified in RAML and the framework will use that RAML to generate the multipart endpoint. When a request reaches that endpoint, the generated code will save the file into the database using the File-Service. The generated code will create a JsonEnvelope containing the newly stored file's id with the property name of the file part specified in RAML, and any rest path parameters.
 
@@ -52,9 +52,6 @@ In a similar way to the other endpoints, a handler class needs to be created:
         @Inject
         Sender sender;
 
-        @Inject
-        Enveloper enveloper;
-
         @Handles("staging.command.upload-case-documents")
         public void uploadFile(final JsonEnvelope command)  {
             
@@ -73,3 +70,12 @@ In a similar way to the other endpoints, a handler class needs to be created:
            sender.send(jsonEnvelope);
         }
     }
+
+The handler will be discovered at startup using the command name in the method's annotation. The JsonEnvelope containing path parameters and the file id can then be passed to the lower tiers in the usual way.
+
+## Testing/client
+
+To aid integration tests for your endpoint there is a test client class in test-utils:
+    uk.gov.justice.services.test.utils.core.rest.MultipartRestClient
+
+
