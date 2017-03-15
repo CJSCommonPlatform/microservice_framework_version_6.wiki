@@ -2,5 +2,5 @@
   * [[Logging]]
   * [[Snapshot Service|Snapshot-Service]]
   * [[JsonEnvelope Cookbook|JsonEnvelope-Cookbook]]
-  *[[Multipart-File-Upload-Endpoint-Generation|Multipart-File-Upload-Endpoint-Generation]]
+  *[[File Upload Generation|Multipart-File-Upload-Endpoint-Generation]]
 * [[Developer Guide|Developer-Guide]]
