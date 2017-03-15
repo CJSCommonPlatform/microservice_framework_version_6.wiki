@@ -28,4 +28,10 @@ As of version 1.5, the Framework now allows Multipart endpoints for file upload 
         500:
           description: Internal Server Error
 
-This pretty much matches the RAML for other endpoint generation. It starts with the URL path (with any path parameters) and contains the mapping to your command name: in this case **staging.command.upload-case-documents**. However the requestType must be **multipart/form-data**
+This pretty much matches the RAML for other endpoint generation. It starts with the URL path (with any path parameters) and contains the mapping to your command name: in this case **staging.command.upload-case-documents**. 
+
+The requestType must always be **multipart/form-data**
+
+Next is the **body**. This too must be **multipart/form-data**. Then the form parameters which must contain one form parameter who's name is the name used for the file part/field name in the JsonEnvelope. 
+
+The **type** of the form parameter must be set to file. This is required by RAML to let it know we are dealing with a multipart endpoint here 
