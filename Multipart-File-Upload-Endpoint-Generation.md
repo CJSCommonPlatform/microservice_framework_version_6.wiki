@@ -15,7 +15,10 @@ As of version 1.5, the Framework now allows Multipart endpoints for file upload 
 
         multipart/form-data:
           formParameters:
-            file:
+            # This name is the name of the file part and, once the file is stored and we have an id
+            # for the file, will be used as the name of the field containing the file id in the 
+            # JsonEnvelope
+            caseId:  
               description: The id of the newly stored case document
               type: file
       responses:
