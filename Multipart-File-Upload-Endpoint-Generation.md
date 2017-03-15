@@ -1,5 +1,9 @@
 As of version 1.5, the Framework now allows Multipart endpoints for file upload to be generated using RAML in a similar way to the other endpoint generation.
 
+The endpoint is specified in RAML and the framework will use that RAML to generate the multipart endpoint. When a request reaches that endpoint, the generated code will save the file into the database using the File-Service. The generated code will create a JsonEnvelope containing the newly stored file's id with the property name of the file part specified in RAML, and any rest path parameters.
+
+Then a handler with an annotation matching the command name is invoked, passing it the new JsonEnvelope.
+
 ## The Raml
 
     /cases/{caseId}/casedocuments:
@@ -37,4 +41,29 @@ Next is the **body**. This too must be **multipart/form-data**. Then the form pa
 The **type** of the form parameter must be set to file. This is required by RAML to let it know we are dealing with a multipart endpoint here 
 
 ## filePartName/fieldName
-The endpoint generation needs to link the file part name in the multipart request with a name for the fileId field in the resuting JsonEnvelope. It is very important therefore, to ensure that the form parameter name in the RAML and the filePart name in your rest client match. Failure to ensure they match will result in a BadRequestException and a HTTP 400 as a response
+The endpoint generation needs to link the file part name in the multipart request with a name for the fileId field in the resulting JsonEnvelope. It is very important therefore, to ensure that the form parameter name in the RAML and the filePart name in your rest client match. Failure to ensure they match will result in a BadRequestException and a HTTP 400 as a response.
+
+## Handler Class
+In a similar way to the other endpoints, a handler class needs to be created:
+
+    @ServiceComponent(COMMAND_API)
+    public class CaseDocumentUploadCommandHandler {
+
+        @Inject
+        Sender sender;
+
+        @Inject
+        Enveloper enveloper;
+
+        @Handles("staging.command.upload-case-documents")
+        public void uploadFile(final JsonEnvelope command)  {
+
+            final JsonObject payload = command.payloadAsJsonObject();
+            final String caseId = payload.getString("caseId");
+            final String fileId = payload.getString("file");
+
+           // 
+
+          sender.send(jsonEnvelope);
+        }
+    }
