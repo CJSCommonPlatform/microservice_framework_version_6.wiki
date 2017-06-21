@@ -10,7 +10,7 @@ The tiers/layering of the framework as demonstrated by the module structure in t
 1. The generator required is the rest-client-generator (Http Synchronous Communications)
 2. The service component (i.e. the invoking component) into which the Requester shall be injected is the QUERY_API component.
 3. The target service that messages requests are sent to is the query-controller, therefore it is the RAML artefact from the query-controller that is included as a dependency.
-
+```
     <plugin>
         <groupId>uk.gov.justice.maven</groupId>
         <artifactId>raml-maven-plugin</artifactId>
@@ -33,7 +33,7 @@ The tiers/layering of the framework as demonstrated by the module structure in t
             </dependency>
         </dependencies>
     </plugin>
-
+```
 ## Generating Clients
 The framework can generate clients to communicate with a service, based on its RAML definitions. This avoids the need for manually creating REST or JMS clients for allowing cross service communications. 
 
