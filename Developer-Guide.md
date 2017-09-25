@@ -13,7 +13,7 @@ Please use our coding style guidelines, as described in [CJSCommonPlatform/style
 
     `mvn versions:set -DnewVersion=<release.version> versions:commit && git commit . -m 'Update to <release.version> for release' && git tag -a release-<release.version> -m 'Release <release.version>' && mvn versions:set -DnewVersion=<next.version>-SNAPSHOT versions:commit && git commit . -m 'Update to <next.version>-SNAPSHOT for development'`
 
-4. Push the newly create tag and then when for a few minutes to ensure the Continuous Integration build starts.
+4. Push the newly create tag and then wait for a few minutes to ensure the Continuous Integration build starts.
 
     `git push --tags`
 
