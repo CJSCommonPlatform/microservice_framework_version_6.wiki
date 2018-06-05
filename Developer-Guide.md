@@ -22,3 +22,37 @@ Please use our coding style guidelines, as described in [CJSCommonPlatform/style
     `git push`
 
 6. Update the [Release Notes](https://github.com/CJSCommonPlatform/microservice_framework/releases) by copying the information from the [CHANGELOG.md](https://github.com/CJSCommonPlatform/microservice_framework/blob/master/CHANGELOG.md), see the previous release notes for desired format.
+
+
+### Release Command Script
+
+Here is a small script that will compose and run the release command for you (step 3.).
+
+To run:
+    release <release.version> <next.version>
+
+
+    if [ -z "$2" ]
+      then
+        echo "Usage: release <release.version> <next.version>"
+        exit 1
+    fi
+
+    RED='\033[0;31m'
+    NO_COLOUR='\033[0m'
+
+    command="mvn versions:set -DnewVersion=$1 versions:commit && git commit . -m 'Update to $1 for release' && git tag -a release-$1 -m 'Release $1' && mvn versions:set -DnewVersion=$2-SNAPSHOT versions:commit && git commit . -m 'Update to $2-SNAPSHOT for development'"
+
+    echo "Release version: $1"
+    echo "Next version: $2"
+    echo
+    echo Release command:
+    printf "${RED}$command${NO_COLOUR}\n"
+    echo
+    read -p "Execute this command [y/n]? " -n 1 -r
+    echo    
+    if [[ $REPLY =~ ^[Yy]$ ]]
+      then
+        eval $command
+    fi
+
