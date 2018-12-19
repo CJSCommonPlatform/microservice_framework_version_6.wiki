@@ -1,6 +1,7 @@
 * [[User Guide|User-Guide]]
   * [[Logging]]
   * [[Snapshot Service|Snapshot-Service]]
+  * [[Framework Version 5.x.x Enveloper]]
   * [[JsonEnvelopes|JsonEnvelopes]]
     * [[JsonEnvelope Building for Version 2.3.0 and above|JsonEnvelope-Building-for-Version-2.3.0-and-above]]
     * [[JsonEnvelope Cookbook|JsonEnvelope-Cookbook]]
