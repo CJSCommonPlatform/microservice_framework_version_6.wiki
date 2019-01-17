@@ -11,7 +11,7 @@ The older injected Enveloper has been deprecated.
 ### The New Enveloper in Action
 
 #### Command API Old Injection Example
-Previously the Enveloper would be injected into a Class. The example below is a simple example that uses the injected Enveloper to envelope the request payload and send to specified command in the Command Handler.
+Previously the Enveloper would be injected into a Class. The example below is a simple example that uses the injected Enveloper to envelope the request payload and send to the "example.command.add-person" command in the Command Handler.
     
     @ServiceComponent(COMMAND_API)
     public class CommandApi {
@@ -43,7 +43,7 @@ Now the Enveloper is used by calling a static method on the Enveloper Interface,
         @Handles("example.add-person")
         public void addPerson(final JsonEnvelope envelope) {
             sender.send(
-                    envelop(envelope.payloadAsJsonObject())
+                    Enveloper.envelop(envelope.payloadAsJsonObject())
                             .withName("example.command.add-person")
                             .withMetadataFrom(envelope));
         }
