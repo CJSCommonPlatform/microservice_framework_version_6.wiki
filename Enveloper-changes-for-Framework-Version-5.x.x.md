@@ -1,5 +1,3 @@
-## Framework Version 5.x.x Enveloper
-
 ### Introduction
 
 With Framework 5 the Enveloper has been implemented with the Java Service Provider Interface (SPI).  Framework 5 has two implementations that can be used, the default which is provided in the core classes and a test implementation that can be added for testing purposes.
