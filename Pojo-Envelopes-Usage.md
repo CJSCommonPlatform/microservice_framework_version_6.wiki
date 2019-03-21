@@ -1,12 +1,14 @@
 
-Pojo envelope can be used to request data only when request and response parameters of the method are both pojo envelopes.
+#### There are two types of envelopes that can be used to request data. See example usage below;
+
+* Pojo Envelope usage:
 
     @Handles("example.get-order")
     public Envelope<CakeOrderView> getOrder(final Envelope<SearchCakeOrder> query) {
         return requester.request(query, CakeOrderView.class);
     }
 
-If the method's parameter is JsonEnvelope then the response is also must be JsonEnvelope.
+* JsonEnvelope usage:
 
     @Handles("example.search-recipes")
     public JsonEnvelope searchRecipes(final JsonEnvelope query) {
