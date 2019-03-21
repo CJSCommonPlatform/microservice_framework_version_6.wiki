@@ -6,4 +6,5 @@
     * [[JsonEnvelope Building for Version 2.3.0 and above|JsonEnvelope-Building-for-Version-2.3.0-and-above]]
     * [[JsonEnvelope Cookbook|JsonEnvelope-Cookbook]]
   * [[File Upload Generation|Multipart-File-Upload-Endpoint-Generation]]
+  * [[Pojo Envelopes|Pojo Envelopes]]
 * [[Developer Guide|Developer-Guide]]
