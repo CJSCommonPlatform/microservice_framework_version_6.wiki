@@ -38,7 +38,7 @@
                         .add("myArray", Json.createArrayBuilder()
                                 .add(Json.createObjectBuilder()
                                         .add("firstName", "Fred")
-                                        .add("lastName", "Boggs")
+                                        .add("lastName", "Bloggs")
                                         .build())
                                 .add(Json.createObjectBuilder()
                                         .add("firstName", "Mavis")
