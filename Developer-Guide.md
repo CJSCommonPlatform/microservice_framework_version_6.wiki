@@ -32,27 +32,28 @@ To run:
     release <release.version> <next.version>
 
 
+    #!/bin/bash
     if [ -z "$2" ]
       then
         echo "Usage: release <release.version> <next.version>"
         exit 1
     fi
-
+    MAGENTA=$(tput setaf 5)
+    CYAN=$(tput setaf 6)
     RED='\033[0;31m'
     NO_COLOUR='\033[0m'
-
     command="mvn versions:set -DnewVersion=$1 versions:commit && git commit . -m 'Update to $1 for release' && git tag -a release-$1 -m 'Release $1' && mvn versions:set -DnewVersion=$2-SNAPSHOT versions:commit && git commit . -m 'Update to $2-SNAPSHOT for development'"
-
-    echo "Release version: $1"
-    echo "Next version: $2"
     echo
-    echo Release command:
+    printf "${CYAN}Release version:\t${MAGENTA}$1${NO_COLOUR}\n"
+    printf "${CYAN}Next version:\t\t${MAGENTA}$2-SNAPSHOT${NO_COLOUR}\n"
+    echo
+    printf "${CYAN}Release command:${NO_COLOUR}\n"
     printf "${RED}$command${NO_COLOUR}\n"
     echo
     read -p "Execute this command [y/n]? " -n 1 -r
     echo    
     if [[ $REPLY =~ ^[Yy]$ ]]
-      then
+    then
         eval $command
     fi
 
